@@ -1,7 +1,5 @@
 # Linux Guide: Line by Line
 
-A beginner-to-intermediate guide. Each command is shown on its own line with a short explanation.
-
 ---
 
 ## 1. What is Linux?
@@ -365,96 +363,8 @@ Special variables:
 
 ---
 
-## 18. Services (systemd)
 
-```bash
-systemctl status nginx      # Check a service's status
-sudo systemctl start nginx  # Start a service
-sudo systemctl stop nginx   # Stop a service
-sudo systemctl restart nginx # Restart a service
-sudo systemctl enable nginx # Start automatically at boot
-sudo systemctl disable nginx # Do not start at boot
-journalctl -u nginx         # View logs of a service
-journalctl -f               # Follow system logs live
-```
 
----
 
-## 19. Scheduling Tasks (cron)
 
-```bash
-crontab -e    # Edit your scheduled jobs
-crontab -l    # List your scheduled jobs
-```
 
-Format:
-
-```
-* * * * *  command
-| | | | |
-| | | | +-- day of week (0-7)
-| | | +---- month (1-12)
-| | +------ day of month (1-31)
-| +-------- hour (0-23)
-+---------- minute (0-59)
-```
-
-Example: run a backup every day at 2:30 AM.
-
-```
-30 2 * * * /home/alice/backup.sh
-```
-
----
-
-## 20. Getting Help
-
-```bash
-man ls          # Full manual for a command (q to quit)
-ls --help       # Short usage summary
-info ls         # Alternative documentation
-whatis ls       # One-line description
-apropos copy    # Find commands related to a keyword
-```
-
----
-
-## 21. Practice Tasks
-
-1. Create a folder called `practice` and move into it.
-2. Create three files: `a.txt`, `b.txt`, `c.txt`.
-3. Write some text into `a.txt` using `echo`.
-4. Copy `a.txt` to `d.txt` and rename `b.txt` to `bb.txt`.
-5. Search for a word inside all files using `grep -r`.
-6. Make a script that prints today's date (`date`) and make it executable.
-7. Compress the folder into `practice.tar.gz`.
-8. Check disk usage and memory with `df -h` and `free -h`.
-
----
-
-## 22. Quick Cheat Sheet
-
-| Task | Command |
-|------|---------|
-| Where am I? | `pwd` |
-| List files | `ls -la` |
-| Copy | `cp src dest` |
-| Move/rename | `mv src dest` |
-| Delete | `rm file` |
-| Search text | `grep -r "text" .` |
-| Find file | `find . -name "x"` |
-| Permissions | `chmod 755 file` |
-| Install (Ubuntu) | `sudo apt install pkg` |
-| Running processes | `ps aux` |
-| Disk space | `df -h` |
-| Remote login | `ssh user@host` |
-
----
-
-## 23. Next Steps
-
-- Practice daily in a terminal or a virtual machine (VirtualBox, WSL on Windows).
-- Learn `git` for version control.
-- Explore Docker and containers.
-- Study networking and security (firewalls with `ufw` or `iptables`).
-- Try certifications such as LPIC-1, CompTIA Linux+, or RHCSA.
