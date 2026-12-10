@@ -1,41 +1,11 @@
 # Maven Guide with Interview Questions and Answers
 
-*A practical guide to Apache Maven for Java developers and QA/automation engineers, followed by interview questions with model answers.*
-
-## 1. What is Maven?
+## What is Maven?
 
 Apache Maven is a build automation and dependency management tool, mainly used for Java projects. You describe your project in one file, `pom.xml` (Project Object Model), and Maven handles compiling, testing, packaging, dependency download and more using conventions rather than custom scripts.
 
-**Why teams use it**
 
-- Standard project structure, so any developer can open any Maven project and know where things are.
-- Automatic download of libraries (and their dependencies) from repositories.
-- A fixed build lifecycle (compile, test, package, install, deploy).
-- Huge plugin ecosystem (Surefire for tests, Shade/Assembly for fat JARs, Checkstyle, JaCoCo, etc.).
-- Works well with CI/CD tools such as Jenkins and GitHub Actions.
-
-## 2. Installation and Setup
-
-1. Install a JDK (11, 17 or 21) and set `JAVA_HOME`.
-2. Download Maven from maven.apache.org, extract it, and add its `bin` folder to `PATH`.
-3. Verify with `mvn -version`.
-
-The local repository lives at `~/.m2/repository`. Global and user settings (proxies, mirrors, credentials) live in `~/.m2/settings.xml`.
-
-## 3. Standard Directory Layout
-
-```
-my-app/
-├── pom.xml
-├── src/
-│   ├── main/java          (application code)
-│   ├── main/resources     (config files)
-│   ├── test/java          (test code)
-│   └── test/resources
-└── target/                (build output, generated)
-```
-
-## 4. The POM File
+## The POM File
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -75,7 +45,7 @@ my-app/
 
 **Coordinates** uniquely identify an artifact: `groupId` (organisation), `artifactId` (project name), `version`, and optionally `packaging` and `classifier`.
 
-## 5. Build Lifecycle, Phases and Goals
+## Build Lifecycle, Phases and Goals
 
 Maven has three built-in lifecycles: **clean**, **default** (build) and **site**.
 
@@ -93,7 +63,7 @@ Key phases of the default lifecycle, in order:
 
 Running a phase runs every phase before it. A **goal** is a specific task provided by a plugin, written `plugin:goal`, for example `compiler:compile` or `surefire:test`. Phases are bound to goals by default depending on the packaging type.
 
-## 6. Essential Commands
+## Essential Commands
 
 | Command | What it does |
 | --- | --- |
@@ -112,7 +82,7 @@ Running a phase runs every phase before it. A **goal** is a specific task provid
 | `mvn -U clean install` | Force update of snapshots |
 | `mvn help:effective-pom` | Show the final merged POM |
 
-## 7. Dependency Management
+## Dependency Management
 
 **Scopes**
 
@@ -129,7 +99,7 @@ Running a phase runs every phase before it. A **goal** is a specific task provid
 
 **Conflict resolution**: Maven uses *nearest definition wins*; if two paths are the same depth, the first declared wins.
 
-## 8. Repositories
+## Repositories
 
 - **Local**: `~/.m2/repository`, a cache on your machine.
 - **Central**: the default public repository (repo.maven.apache.org).
@@ -137,7 +107,7 @@ Running a phase runs every phase before it. A **goal** is a specific task provid
 
 Resolution order: local, then remote repositories.
 
-## 9. Plugins Worth Knowing
+## Plugins Worth Knowing
 
 - **maven-compiler-plugin**: compiles Java.
 - **maven-surefire-plugin**: runs unit tests.
@@ -148,7 +118,7 @@ Resolution order: local, then remote repositories.
 - **jacoco-maven-plugin**: code coverage.
 - **maven-checkstyle-plugin / spotbugs-maven-plugin**: code quality.
 
-## 10. Profiles and Properties
+##  Profiles and Properties
 
 Profiles let you change build behaviour per environment.
 
@@ -165,35 +135,14 @@ Profiles let you change build behaviour per environment.
 
 Run with `mvn test -Pqa`. Profiles can also activate automatically by JDK version, OS, property or file existence.
 
-## 11. Multi-Module Projects and Inheritance
+##  Multi-Module Projects and Inheritance
 
 A parent POM with `<packaging>pom</packaging>` lists `<modules>`. Child modules inherit dependencies, plugins and properties from the parent. Building the parent from its folder builds all modules in the correct order (the *reactor* decides the order from inter-module dependencies).
 
 Useful flags: `-pl module-a` (build only that module), `-am` (also build the modules it depends on), `-T 4` (parallel build with 4 threads).
 
-## 12. Best Practices
 
-- Pin plugin versions; do not rely on defaults.
-- Manage versions centrally with `dependencyManagement` or a BOM.
-- Never commit the `target` folder.
-- Keep unit tests (Surefire) and integration tests (Failsafe) separate.
-- Use properties for versions that repeat.
-- Run `mvn dependency:tree` when you hit version conflicts.
-- Avoid `system` scope and hard-coded local paths.
-- Do not store passwords in `pom.xml`; use `settings.xml` or CI secrets.
-
-## 13. Common Problems and Fixes
-
-| Problem | Likely fix |
-| --- | --- |
-| `Could not resolve dependencies` | Check version/coordinates, network, mirror settings; try `mvn -U` |
-| `Source option 5 is no longer supported` | Set `maven.compiler.source/target` (or `release`) |
-| Corrupt jar in `.m2` | Delete that artifact folder and rebuild |
-| `ClassNotFoundException` at runtime | Scope is wrong (e.g. `provided`) or a transitive dependency was excluded |
-| `NoSuchMethodError` | Version conflict; inspect `dependency:tree` |
-| Tests not running | Check naming (`*Test`, `Test*`, `*Tests`) and Surefire version |
-
-## 14. Interview Questions and Answers
+## Interview Questions and Answers
 
 **Q1. What is Maven and why use it?** Maven is a build and dependency management tool that uses a declarative `pom.xml` and convention over configuration. It standardises project structure, automates dependency download, and provides a repeatable build lifecycle.
 
@@ -245,10 +194,3 @@ Useful flags: `-pl module-a` (build only that module), `-am` (also build the mod
 
 **Q25. Maven vs Gradle?** Maven is XML-based, convention-driven and very predictable. Gradle uses a Groovy/Kotlin DSL, is more flexible and often faster due to incremental builds and caching. Maven is simpler to read and standardise; Gradle is easier to customise.
 
-## 15. Quick Revision Checklist
-
-- Know the lifecycle order and what each phase does.
-- Be able to read and write a basic `pom.xml` from memory.
-- Explain scopes, transitive dependencies and conflict resolution.
-- Know the 8 to 10 commands above, especially `dependency:tree`.
-- Be ready to explain profiles, multi-module builds and Surefire vs Failsafe.
