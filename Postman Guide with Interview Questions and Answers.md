@@ -1,34 +1,12 @@
 # Postman Guide with Interview Questions and Answers
 
-*A practical guide to API testing with Postman, from first request to automation in CI, followed by interview questions with model answers.*
-
-## 1. What is Postman?
+##  What is Postman?
 
 Postman is a platform for designing, testing, documenting and automating APIs. You build requests in a friendly interface, inspect responses, write JavaScript tests, organise work into collections and run them manually, in bulk, or from the command line and CI.
 
-**Typical uses**
 
-- Manual exploration of REST, SOAP, GraphQL and WebSocket APIs.
-- Automated functional and regression API tests.
-- Mock servers and API documentation.
-- Monitoring API health on a schedule.
-- Team collaboration through shared workspaces.
 
-## 2. Core Building Blocks
-
-| Concept | Meaning |
-| --- | --- |
-| Request | A single API call: method, URL, headers, params, body, auth |
-| Collection | A group of requests (and folders) that belong together |
-| Folder | A sub-group inside a collection |
-| Environment | A set of variables for a target system (dev, qa, prod) |
-| Global variables | Variables available across all collections in a workspace |
-| Collection variables | Variables scoped to one collection |
-| Workspace | A shared or personal space for collections, environments and APIs |
-| Mock server | Simulated API that returns example responses |
-| Monitor | A scheduled run of a collection from Postman's cloud |
-
-## 3. Making Requests
+## Making Requests
 
 **HTTP methods**: GET (read), POST (create), PUT (replace), PATCH (partial update), DELETE (remove), HEAD and OPTIONS.
 
@@ -51,7 +29,7 @@ A request has these parts:
 | 4xx | Client error | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Too Many Requests |
 | 5xx | Server error | 500, 502, 503, 504 |
 
-## 4. Variables and Environments
+##  Variables and Environments
 
 Use double curly braces to reference a variable: `{{baseUrl}}/users/{{userId}}`.
 
@@ -70,7 +48,7 @@ pm.environment.unset("token");
 
 Postman also provides dynamic variables such as `{{$guid}}`, `{{$timestamp}}`, `{{$randomEmail}}` and `{{$randomInt}}`.
 
-## 5. Scripts: Pre-request and Tests
+##  Scripts: Pre-request and Tests
 
 Scripts are JavaScript and can be attached at request, folder or collection level. The execution order is collection, folder, request for pre-request scripts, and the same for tests after the response arrives.
 
@@ -122,7 +100,7 @@ pm.test("Schema is valid", () => {
 
 **Controlling flow**: `postman.setNextRequest("Request Name")` jumps to another request in a collection run, and `postman.setNextRequest(null)` stops the run. Newer Postman versions also offer `pm.execution.setNextRequest`.
 
-## 6. Authentication Cheat Sheet
+##  Authentication Cheat Sheet
 
 - **Basic Auth**: username and password sent base64-encoded in the Authorization header.
 - **Bearer Token**: `Authorization: Bearer <token>`, typically a JWT.
@@ -130,7 +108,7 @@ pm.test("Schema is valid", () => {
 - **OAuth 2.0**: Postman can fetch, store and refresh tokens (authorization code, client credentials, password and implicit grants).
 - **Chained login**: call a login request first, store the token in an environment variable from the Tests tab, and reference it as `{{token}}` in later requests. Setting auth at collection level lets every request inherit it.
 
-## 7. Collection Runner and Data-Driven Testing
+## Collection Runner and Data-Driven Testing
 
 The **Collection Runner** executes all requests in order with a chosen environment, iteration count and delay. For **data-driven testing**, upload a CSV or JSON file; each row becomes one iteration, and column names are available as variables (`{{username}}`) or through `pm.iterationData.get("username")`.
 
@@ -143,7 +121,7 @@ validUser,wrong,401
 ,Pass@123,400
 ```
 
-## 8. Newman: Postman on the Command Line
+##  Newman: Postman on the Command Line
 
 Newman is the CLI runner for collections and is how you run Postman tests in CI.
 
@@ -162,36 +140,14 @@ Useful flags: `-n` (iterations), `--delay-request`, `--folder`, `--bail` (stop o
 
 In Jenkins or GitHub Actions, add a step that installs Newman and runs the exported collection; a non-zero exit code on failure fails the build.
 
-## 9. Mock Servers, Monitors and Documentation
+##  Mock Servers, Monitors and Documentation
 
 - **Mock server**: create from a collection that has saved example responses; front-end teams can build against it before the backend exists.
 - **Monitor**: schedule a collection to run hourly or daily from the cloud, with email or Slack alerts on failure.
 - **Documentation**: Postman auto-generates API documentation from collections, which you can publish.
 
-## 10. Best Practices
 
-- Keep one collection per API or service, organised into folders by feature.
-- Never hard-code URLs or secrets; use environments and the secret variable type.
-- Write at least a status code, response time and key-field assertion for every request.
-- Make requests independent where possible, or clearly chain them with variables.
-- Clean up created test data at the end of a run.
-- Put shared logic (such as token refresh) in collection-level scripts.
-- Version-control exported collections and run them through Newman in CI.
-- Use meaningful names for requests and tests so reports are readable.
-
-## 11. Troubleshooting
-
-| Problem | Likely cause |
-| --- | --- |
-| 401 Unauthorized | Missing or expired token, wrong auth type, wrong environment |
-| 403 Forbidden | Valid user, but lacks permission |
-| 404 Not Found | Wrong URL, path variable not set, wrong base URL |
-| 415 Unsupported Media Type | Missing or wrong `Content-Type` header |
-| Variable shows as `{{name}}` in the request | Variable not defined or wrong environment selected |
-| SSL error | Self-signed certificate; disable SSL verification in settings for testing |
-| Tests pass locally but fail in Newman | Different environment file, missing data file, or reliance on a global that was not exported |
-
-## 12. Interview Questions and Answers
+##  Interview Questions and Answers
 
 **Q1. What is Postman and why is it used?** Postman is an API platform for building, testing, documenting and automating APIs. It lets testers send requests, validate responses with scripts, organise tests in collections and run them in bulk or in CI.
 
@@ -243,10 +199,3 @@ In Jenkins or GitHub Actions, add a step that installs Newman and runs the expor
 
 **Q25. A request works in the browser but fails in Postman. What do you check?** Headers (especially cookies, `Authorization`, `User-Agent`, `Origin`), the exact URL and method, proxy and SSL settings, body format and any CSRF or session tokens the browser sends automatically.
 
-## 13. Quick Revision Checklist
-
-- Know every HTTP method, idempotency and the main status codes.
-- Be able to write a test script with status, time, header, body and schema checks.
-- Explain variable scopes and how to chain requests.
-- Know data-driven runs and the Newman command with reporters.
-- Be ready to describe a real API testing scenario end to end, including negative tests.
